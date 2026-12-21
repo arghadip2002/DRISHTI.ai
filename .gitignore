@@ -6,6 +6,8 @@ artifacts/
 htmlcov/
 saved_model_from_notebook/
 
+.env
+
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
