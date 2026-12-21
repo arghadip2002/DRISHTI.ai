@@ -2,8 +2,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
 
-    OPENAI_API_KEY: str
-    OPENAI_MODEL: str = "gpt-4.1-mini"
+    GEMINI_API_KEY: str
+    MODEL: str = "gemini-3.5-flash-lite"
 
     model_config = SettingsConfigDict(
         env_file=".env",
