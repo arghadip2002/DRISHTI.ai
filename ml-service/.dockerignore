@@ -1,3 +1,11 @@
+logs/
+neuroGuard_ai_ml_service.egg-info/
+data/
+artifacts/
+.coverage
+htmlcov/
+saved_model_from_notebook/
+
 .git/
 venv/
 .venv/
