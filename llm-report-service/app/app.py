@@ -1,7 +1,8 @@
 from fastapi import FastAPI
-
+from app.logger import setup_logging
 from app.api.report import router as report_router
 
+setup_logging(log_level="INFO")
 
 app = FastAPI(
     title="LLM Report Generation Service",

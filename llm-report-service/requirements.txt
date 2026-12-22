@@ -8,3 +8,4 @@ langchain-google-genai
 pytest 
 pytest-cov 
 httpx
+pytest-asyncio
