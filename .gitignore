@@ -8,6 +8,25 @@ saved_model_from_notebook/
 
 .env
 
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# Logs
+logs/
+*.log
+
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
