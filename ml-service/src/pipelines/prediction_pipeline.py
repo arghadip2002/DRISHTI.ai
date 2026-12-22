@@ -1,15 +1,23 @@
 from pathlib import Path
-
 from src.components.model_predictor import ModelPredictor
 from src.logger import logging
+import os
+
 
 
 class PredictionPipeline:
 
     def __init__(self):
 
+        # self.model_path = Path(
+        #     "artifacts/model_saved/best_model.pth"
+        # )
+
         self.model_path = Path(
-            "artifacts/model_saved/best_model.pth"
+            os.getenv(
+                "MODEL_PATH",
+                "artifacts/model_saved/best_model.pth"
+            )
         )
 
         self.predictor = ModelPredictor(
