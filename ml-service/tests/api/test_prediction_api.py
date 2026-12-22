@@ -3,6 +3,8 @@ import io
 import os
 
 from PIL import Image
+from app.api.routes.prediction import get_prediction_service
+
 
 
 def create_test_image():
@@ -87,12 +89,14 @@ def test_empty_file(client):
 # TEST 4: Prediction service failure
 def test_prediction_service_failure(client, monkeypatch):
 
-    def failing_predict(image_path):
-        raise RuntimeError("Model inference failed")
+    class MockPredictionService:
 
-    monkeypatch.setattr(
-        "app.api.routes.prediction.prediction_service.predict",
-        failing_predict
+        def predict(self, image_path):
+            raise RuntimeError("Model inference failed")
+
+
+    client.app.dependency_overrides[get_prediction_service] = (
+        lambda: MockPredictionService()
     )
 
     image = create_test_image()
@@ -114,30 +118,35 @@ def test_prediction_service_failure(client, monkeypatch):
         "An internal error occurred during prediction."
     )
 
+    client.app.dependency_overrides.clear()
+
 
 # TEST 5: Temporary file cleanup
-def test_temporary_file_cleanup(client, monkeypatch):
+def test_temporary_file_cleanup(client):
 
     captured_paths = []
 
-    def fake_predict(image_path):
+    class MockPredictionService:
 
-        captured_paths.append(image_path)
+        def predict(self, image_path):
 
-        return {
-            "predicted_class": "glioma",
-            "confidence": 0.98,
-            "class_probabilities": {
-                "glioma": 0.98,
-                "meningioma": 0.01,
-                "notumor": 0.005,
-                "pituitary": 0.005
+            captured_paths.append(image_path)
+
+            return {
+                "predicted_class": "glioma",
+                "confidence": 0.98,
+                "class_probabilities": {
+                    "glioma": 0.98,
+                    "meningioma": 0.01,
+                    "notumor": 0.005,
+                    "pituitary": 0.005
+                }
             }
-        }
 
-    monkeypatch.setattr(
-        "app.api.routes.prediction.prediction_service.predict",
-        fake_predict
+    from app.api.routes.prediction import get_prediction_service
+
+    client.app.dependency_overrides[get_prediction_service] = (
+        lambda: MockPredictionService()
     )
 
     image = create_test_image()
@@ -158,3 +167,5 @@ def test_temporary_file_cleanup(client, monkeypatch):
     assert len(captured_paths) == 1
 
     assert not os.path.exists(captured_paths[0])
+
+    client.app.dependency_overrides.clear()

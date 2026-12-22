@@ -14,14 +14,26 @@ router = APIRouter(
     tags=["Prediction"]
 )
 
-prediction_service = PredictionService()
+from functools import lru_cache
+from fastapi import Depends
+
+
+@lru_cache
+def get_prediction_service():
+    return PredictionService()
+# prediction_service = PredictionService()
 
 
 @router.post(
     "/predict",
     response_model=PredictionResponse
 )
-async def predict_mri(file: UploadFile = File(...)):
+
+# async def predict_mri(file: UploadFile = File(...)):
+async def predict_mri(
+    file: UploadFile = File(...),
+    prediction_service: PredictionService = Depends(get_prediction_service)
+):
 
     temp_file_path = None
 
