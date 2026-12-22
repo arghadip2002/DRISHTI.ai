@@ -11,5 +11,6 @@ pytest
 fastapi 
 uvicorn 
 python-multipart
+httpx2
 
 -e .
